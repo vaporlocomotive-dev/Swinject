@@ -3,6 +3,10 @@
 name: Testing
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 env: 
   PROJECT: Swinject.xcodeproj
   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
@@ -38,7 +42,9 @@ jobs:
            PLATFORM: "watchOS"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Testing Framework for - "${{ matrix.PLATFORM }}"
         run: xcodebuild "${{ matrix.ACTION }}" -project "${{ env.PROJECT }}" -scheme "${{ matrix.SCHEME }}" -sdk "${{ matrix.SDK }}" -destination "${{ matrix.DEST }}" -configuration Release ENABLE_TESTABILITY=YES | xcpretty
         shell: bash
